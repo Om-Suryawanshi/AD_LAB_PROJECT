@@ -19,7 +19,6 @@ class SVM:
         self.weights = [0.0] * n_features
         self.bias = 0.0
 
-        # Convert labels {0,1} -> {-1, +1}
         y_ = [1 if label == 1 else -1 for label in y]
 
         for _ in range(self.epochs):
@@ -34,19 +33,16 @@ class SVM:
                         self.weights[j] -= self.lr * (2 * self.lambda_param * self.weights[j] - y_[i] * X[i][j])
                     self.bias -= self.lr * (-y_[i])
 
+    def decision_function(self, X):
+        scores = []
+        for x in X:
+            s = self._dot(self.weights, x) + self.bias
+            scores.append(s)
+        return scores
+
     def predict(self, X):
         preds = []
         for x in X:
             approx = self._dot(self.weights, x) + self.bias
             preds.append(1 if approx >= 0 else 0)
         return preds
-
-    def decision_function(self, X):
-        scores = []
-        for x in X:
-            s = 0.0
-            for i in range(len(self.weights)):
-                s += self.weights[i] * x[i]
-            s += self.bias
-            scores.append(s)
-        return scores

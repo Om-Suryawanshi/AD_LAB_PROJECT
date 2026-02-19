@@ -16,7 +16,7 @@ class OneVsRest:
             self.models[cls] = model
 
     def predict(self, X):
-        predictions = []
+        preds = []
 
         for x in X:
             best_class = None
@@ -34,6 +34,6 @@ class OneVsRest:
                     best_score = score
                     best_class = cls
 
-            predictions.append(best_class)
+            preds.append(best_class)
 
-        return predictions
+        return preds
