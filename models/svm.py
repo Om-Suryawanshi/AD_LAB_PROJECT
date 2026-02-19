@@ -40,3 +40,13 @@ class SVM:
             approx = self._dot(self.weights, x) + self.bias
             preds.append(1 if approx >= 0 else 0)
         return preds
+
+    def decision_function(self, X):
+        scores = []
+        for x in X:
+            s = 0.0
+            for i in range(len(self.weights)):
+                s += self.weights[i] * x[i]
+            s += self.bias
+            scores.append(s)
+        return scores
