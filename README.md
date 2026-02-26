@@ -76,7 +76,7 @@ python main.py
 
 ## Author
 
-Om Suryawanshi
-Akash Pandey
-Alisha Mohanty
-Bhoomi Vats
+- Om Suryawanshi
+- Akash Pandey
+- Alisha Mohanty
+- Bhoomi Vats
