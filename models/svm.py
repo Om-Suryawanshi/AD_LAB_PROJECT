@@ -1,8 +1,13 @@
+import numpy as np
+
+
 class SVM:
-    def __init__(self, lr=0.01, lambda_param=0.01, epochs=1000):
+    def __init__(self, lr=0.01, lambda_param=0.01, epochs=1000, decay=0.0, seed=42):
         self.lr = lr
         self.lambda_param = lambda_param
         self.epochs = epochs
+        self.decay = decay
+        self.seed = seed
         self.weights = None
         self.bias = 0.0
 
@@ -21,24 +26,27 @@ class SVM:
 
         y_ = [1 if label == 1 else -1 for label in y]
 
-        for _ in range(self.epochs):
-            for i in range(n_samples):
-                condition = y_[i] * (self._dot(self.weights, X[i]) + self.bias) >= 1
+        rng = np.random.default_rng(self.seed)
+
+        for epoch in range(self.epochs):
+            lr_t = self.lr / (1.0 + self.decay * epoch) if self.decay > 0 else self.lr
+
+            idx = list(range(n_samples))
+            rng.shuffle(idx)
+
+            for ii in idx:
+                condition = y_[ii] * (self._dot(self.weights, X[ii]) + self.bias) >= 1
 
                 if condition:
                     for j in range(n_features):
-                        self.weights[j] -= self.lr * (2 * self.lambda_param * self.weights[j])
+                        self.weights[j] -= lr_t * (2 * self.lambda_param * self.weights[j])
                 else:
                     for j in range(n_features):
-                        self.weights[j] -= self.lr * (2 * self.lambda_param * self.weights[j] - y_[i] * X[i][j])
-                    self.bias -= self.lr * (-y_[i])
+                        self.weights[j] -= lr_t * (2 * self.lambda_param * self.weights[j] - y_[ii] * X[ii][j])
+                    self.bias -= lr_t * (-y_[ii])
 
     def decision_function(self, X):
-        scores = []
-        for x in X:
-            s = self._dot(self.weights, x) + self.bias
-            scores.append(s)
-        return scores
+        return [self._dot(self.weights, x) + self.bias for x in X]
 
     def predict(self, X):
         preds = []

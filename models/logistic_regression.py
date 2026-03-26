@@ -1,9 +1,11 @@
 import math
 
+
 class LogisticRegression:
-    def __init__(self, lr=0.1, epochs=1000):
+    def __init__(self, lr=0.1, epochs=1000, reg_lambda=0.0):
         self.lr = lr
         self.epochs = epochs
+        self.reg_lambda = reg_lambda
         self.weights = None
         self.bias = 0.0
 
@@ -35,11 +37,11 @@ class LogisticRegression:
             for i in range(n_samples):
                 linear = self._dot(self.weights, X[i]) + self.bias
                 y_pred = self._sigmoid(linear)
-
                 error = y_pred - y[i]
 
                 for j in range(n_features):
-                    dw[j] += error * X[i][j]
+                    # L2 penalty gradient: reg_lambda * w_j
+                    dw[j] += error * X[i][j] + self.reg_lambda * self.weights[j]
                 db += error
 
             for j in range(n_features):
