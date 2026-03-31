@@ -1,4 +1,4 @@
-# AD_LAB_PROJECT
+# Wine Classification using ML
 
 Multiclass classification on the **WineQT** dataset using **from-scratch** machine learning models:
 - Logistic Regression (One-vs-Rest)
